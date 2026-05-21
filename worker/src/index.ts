@@ -68,7 +68,8 @@ export default {
                 }), {
                     headers: {
                         "Content-Type": "application/json",
-                        "Cache-Control": "public, max-age=3600"
+                        "Cache-Control": "public, max-age=3600",
+                        "Access-Control-Allow-Origin": "*"
                     }
                 });
 
@@ -83,6 +84,51 @@ export default {
                     { status: 500 }
                 );
             }
+        }
+
+        if (url.pathname.startsWith("/api/media/")) {
+            const key = url.pathname.replace("/api/media/", "")
+
+            console.log("MEDIA REQUEST KEY:", key)
+
+            const obj = await env.MUSIC.get(key)
+
+            console.log("FOUND OBJECT:", !!obj)
+
+            if (!obj) {
+                return new Response("Not found", { status: 404 })
+            }
+
+            const headers = new Headers()
+
+            obj.writeHttpMetadata(headers)
+            headers.set("etag", obj.httpEtag)
+
+            headers.set(
+                "Access-Control-Allow-Origin",
+                "*"
+            )
+
+            headers.set(
+                "Cache-Control",
+                "public, max-age=31536000"
+            )
+
+            return new Response(obj.body, {
+                headers
+            })
+        }
+
+        if (url.pathname === "/api/debug/r2-list") {
+            const list = await env.MUSIC.list({
+                prefix: "library/"
+            })
+
+            return new Response(JSON.stringify(list.objects, null, 2), {
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
         }
 
         return new Response("Not Found", { status: 404 });
