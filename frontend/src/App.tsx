@@ -1,39 +1,59 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react"
+import "./index.css"
 
-export interface TestData {
-  ok: boolean;
-  value: string;
-}
+import type { Album, LibraryResponse } from "./types/music"
 
-const API_BASE = import.meta.env.VITE_API_BASE || "/api";
+const API_BASE = 'http://localhost:8787'
 
 function App() {
-  const [data, setData] = useState<TestData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [albums, setAlbums] = useState<Album[]>([])
 
   useEffect(() => {
-    fetch(`${API_BASE}/`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Network error");
-        return res.json();
-      })
-      .then((res) => {
-        setData(res);
-      })
-      .catch((err) => setError(err.message));
-  }, []);
+    async function loadLibrary() {
+      try {
+        const res = await fetch(
+          `${API_BASE}/api/library`
+        )
+
+        const data: LibraryResponse = await res.json()
+
+        console.log(data)
+
+        setAlbums(data.albums)
+      } catch (err) {
+        console.error(err)
+      }
+    }
+
+    loadLibrary()
+  }, [])
 
   return (
-    <div>
-      <h1>Frontend Hello World</h1>
+    <div className="app">
+      <h1>Music Library</h1>
 
-      {error && <pre>{error}</pre>}
+      <div className="album-grid">
+        {albums.map(album => (
+          <div
+            key={album.id}
+            className="album-card"
+          >
+            {album.cover_key ? (
+              <img
+                className="album-cover"
+                src={`${API_BASE}/api/media/${album.cover_key}`}
+                alt={album.title}
+              />
+            ) : (
+              <div className="album-cover-placeholder" />
+            )}
 
-      {data ? (
-        <pre>{JSON.stringify(data, null, 2)}</pre>
-      ) : (
-        <p>Loading...</p>
-      )}
+            <h2>{album.title}</h2>
+
+            <p>{album.year}</p>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
