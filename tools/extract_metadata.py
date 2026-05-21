@@ -1,17 +1,12 @@
 from pathlib import Path
 from mutagen.easyid3 import EasyID3
 from mutagen.mp3 import MP3
-import re
 import os
 from dotenv import load_dotenv
+from utils import slugify
 
 load_dotenv()
 
-def slugify(s: str) -> str:
-    s = s.lower().strip()
-    s = re.sub(r"[^\w\s-]", "", s)
-    s = re.sub(r"[\s_-]+", "-", s)
-    return s
 
 def find_cover(album_dir: Path):
     for f in album_dir.iterdir():
@@ -37,16 +32,26 @@ def extract_metadata_from_mp3(file_path: Path):
         'track_number': mp3_file.get('tracknumber', [""])[0],
         'release_year': mp3_file.get('date', [""])[0],
         'duration': mp3_file.info.length if mp3_file.info else None,
-        'path': file_path,
+        'path': str(file_path),
+        'relative_path': str(file_path.relative_to(Path(os.getenv("LOCAL_DIRECTORY"))))
     }
+
+def parse_track_number(track_str):
+    if not track_str:
+        return 0
+
+    try:
+        return int(track_str.split("/")[0])
+    except ValueError:
+        return 0
 
 def scan_library(root: Path):
     return [extract_metadata_from_mp3(p) for p in root.rglob("*.mp3")]
 
 def normalize(tracks):
-    artists = {}
-    albums = {}
-    tracks_out = {}
+    artists = []
+    albums = []
+    tracks_out = []
 
     artist_id_map = {}
     album_id_map = {}
@@ -68,11 +73,11 @@ def normalize(tracks):
             artist_counter += 1
 
             artist_id_map[artist_name] = artist_id
-            artists[artist_id] = {
+            artists.append({
                 "id": artist_id,
                 "name": artist_name,
                 "slug": artist_slug,
-            }
+            })
 
         artist_id = artist_id_map[artist_name]
 
@@ -83,7 +88,7 @@ def normalize(tracks):
             album_counter += 1
             album_id_map[album_key] = album_id
 
-            album_dir = t["path"].parent
+            album_dir = Path(t["path"]).parent
             cover = find_cover(album_dir)
 
             cover_key = (
@@ -91,13 +96,14 @@ def normalize(tracks):
                 if cover else None
             )
 
-            albums[album_id] = {
+            albums.append({
                 "id": album_id,
                 "artist_id": artist_id,
                 "title": album_title,
                 "year": t["release_year"],
                 "cover_key": cover_key,
-            }
+                "cover_path": str(cover) if cover else None,
+            })
 
         album_id = album_id_map[album_key]
 
@@ -106,17 +112,19 @@ def normalize(tracks):
         track_counter += 1
 
         audio_key = (
-            f"library/{artist_slug}/{album_slug}/{t['path'].name}"
+            f"library/{artist_slug}/{album_slug}/{Path(t['path']).name}"
         )
 
-        tracks_out[track_id] = {
+        tracks_out.append({
             "id": track_id,
             "album_id": album_id,
             "title": t["title"],
             "duration": t["duration"],
-            "track_number": t["track_number"],
+            "track_number": parse_track_number(t["track_number"]),
             "audio_key": audio_key,
-        }
+            "path": t["path"],
+            "relative_path": t["relative_path"],
+        })
 
     return {
         "artists": artists,
