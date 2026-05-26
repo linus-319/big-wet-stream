@@ -19,6 +19,6 @@ def write_metadata(metadata):
 
     set_key(".env", "METADATA_VERSION", str(metadata_version))
 
-    print(f"✅ Wrote metadata: {metadata_path}")
+    print(f"Wrote metadata: {metadata_path}")
 
     return metadata_path

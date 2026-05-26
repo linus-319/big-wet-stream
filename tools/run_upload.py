@@ -29,7 +29,7 @@ if __name__ == "__main__":
 
     metadata_key = f"metadata/{metadata_path.name}"
 
-    print(f"\n☁️ Uploading metadata: {metadata_key}")
+    print(f"\nUploading metadata: {metadata_key}")
 
     upload_file_to_r2(
         s3,
@@ -38,4 +38,4 @@ if __name__ == "__main__":
         metadata_key
     )
 
-    print("\n🎉 Full upload complete")
+    print("\nFull upload complete")

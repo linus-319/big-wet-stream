@@ -15,8 +15,7 @@ def upload_from_metadata(metadata, local_root: str):
 
     local_root = Path(local_root)
 
-    # Upload tracks
-    print("\n🎵 Uploading tracks...")
+    print("\nUploading tracks...")
 
     success = 0
     failed = 0
@@ -40,9 +39,6 @@ def upload_from_metadata(metadata, local_root: str):
 
     print(f"\nTracks done: {success} success / {failed} failed")
 
-    # -------------------
-    # Upload covers
-    # -------------------
     print("\nUploading covers...")
 
     cover_success = 0
