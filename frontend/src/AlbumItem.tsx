@@ -4,10 +4,11 @@ import TrackItem from "./TrackItem.tsx"
 
 type Props = {
     album: Album,
-    tracks: Track[]
+    tracks: Track[],
+    onSelectTrack: (track: Track) => void,
 }
 
-export default function AlbumItem({ album, tracks }: Props) {
+export default function AlbumItem({ album, tracks, onSelectTrack }: Props) {
     const [expanded, setExpanded] = useState(false)
 
 
@@ -22,7 +23,7 @@ export default function AlbumItem({ album, tracks }: Props) {
                     .filter(track => track.album_id === album.id)
                     .sort((a, b) => a.track_number - b.track_number)
                     .map(track => (
-                        <TrackItem key={track.id} track={track} />
+                        <TrackItem key={track.id} track={track} onSelectTrack={onSelectTrack}/>
                 ))
             )}
         </div>

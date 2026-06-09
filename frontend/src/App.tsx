@@ -12,6 +12,8 @@ function App() {
   const [artists, setArtists] = useState<Artist[]>([])
   const [tracks, setTracks] = useState<Track[]>([])
 
+  const [currentTrack, setCurrentTrack] = useState<Track|null>(null)
+
   useEffect(() => {
     async function loadLibrary() {
       try {
@@ -36,28 +38,23 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Music Library</h1>
+      <header className="header">
+        <h1>Music Library</h1>
+      </header>
 
-      <Sidebar artists={artists} albums={albums} tracks={tracks}/>
+      <div className="layout">
+        <Sidebar
+          artists={artists} 
+          albums={albums} 
+          tracks={tracks}
+          onSelectTrack={setCurrentTrack}
+        />
 
-      <div className="album-grid">
-        {albums.map(album => (
-          <div key={album.id} className="album-card">
-            {album.cover_key ? (
-              <img
-                className="album-cover"
-                src={`${API_BASE}/api/media/${album.cover_key}`}
-                alt={album.title}
-              />
-            ) : (
-              <div className="album-cover-placeholder" />
-            )}
-
-            <h2>{album.title}</h2>
-
-            <p>{album.year}</p>
-          </div>
-        ))}
+        <main className="main-content">
+          {currentTrack && <div>
+            <p>Current track: {currentTrack.title}</p>
+          </div>}
+        </main>
       </div>
     </div>
   )

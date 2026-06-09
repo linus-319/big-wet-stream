@@ -1,14 +1,16 @@
 import type { Artist, Album, Track } from "./types/music.ts"
 import { useState } from 'react'
 import AlbumItem from "./AlbumItem.tsx"
+// import './index.css'
 
 type Props = {
     artist: Artist,
     albums: Album[],
-    tracks: Track[]
+    tracks: Track[],
+    onSelectTrack: (track: Track) => void,
 }
 
-export default function ArtistItem({ artist, albums, tracks }: Props) {
+export default function ArtistItem({ artist, albums, tracks, onSelectTrack }: Props) {
     const [expanded, setExpanded] = useState(false)
 
     return (
@@ -19,7 +21,12 @@ export default function ArtistItem({ artist, albums, tracks }: Props) {
 
             {expanded && (
                 albums.filter(album => album.artist_id === artist.id).map(album => (
-                    <AlbumItem key={album.id} album={album} tracks={tracks} />
+                    <AlbumItem 
+                        key={album.id}
+                        album={album} 
+                        tracks={tracks}
+                        onSelectTrack={onSelectTrack}
+                    />
                 ))
             )}
         </div>
