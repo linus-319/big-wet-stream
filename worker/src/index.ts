@@ -87,7 +87,9 @@ export default {
         }
 
         if (url.pathname.startsWith("/api/media/")) {
-            const key = url.pathname.replace("/api/media/", "")
+            const key = decodeURIComponent( 
+                url.pathname.replace("/api/media/", "")
+            )
 
             console.log("MEDIA REQUEST KEY:", key)
 
