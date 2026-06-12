@@ -87,15 +87,21 @@ export default {
         }
 
         if (url.pathname.startsWith("/api/media/")) {
+            // console.log("Range:", request.headers.get("Range"))
+
             const key = decodeURIComponent( 
                 url.pathname.replace("/api/media/", "")
             )
 
-            console.log("MEDIA REQUEST KEY:", key)
+            // console.log("MEDIA REQUEST KEY:", key)
 
-            const obj = await env.MUSIC.get(key)
+            const obj = await env.MUSIC.get(key, {
+                range: request.headers
+            })
 
-            console.log("FOUND OBJECT:", !!obj)
+            // console.log("FOUND OBJECT:", !!obj)
+
+            // console.log("OBJECT SIZE:", obj?.size)
 
             if (!obj) {
                 return new Response("Not found", { status: 404 })
@@ -105,6 +111,8 @@ export default {
 
             obj.writeHttpMetadata(headers)
             headers.set("etag", obj.httpEtag)
+
+            headers.set("Accept-Ranges", "bytes")
 
             headers.set(
                 "Access-Control-Allow-Origin",
@@ -116,7 +124,21 @@ export default {
                 "public, max-age=31536000"
             )
 
+            // console.log("OBJ RANGE:", obj.range)
+
+            if (obj.range && "offset" in obj.range && "length" in obj.range) {
+                const r = obj.range as { offset: number; length: number }
+
+                const start = r.offset
+                const end = r.offset + r.length - 1
+                const total = obj.size
+
+                headers.set("Content-Range", `bytes ${start}-${end}/${total}`)
+                headers.set("Content-Length", String(r.length))
+            }
+
             return new Response(obj.body, {
+                status: obj.range ? 206 : 200,
                 headers
             })
         }

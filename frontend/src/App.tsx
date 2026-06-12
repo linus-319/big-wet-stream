@@ -5,6 +5,8 @@ import type { Album, Artist, Track, LibraryResponse } from "./types/music"
 
 import Sidebar from "./Sidebar.tsx"
 
+import AudioPlayer from "./AudioPlayer.tsx"
+
 const API_BASE = 'http://localhost:8787'
 
 function App() {
@@ -39,7 +41,7 @@ function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>Music Library</h1>
+        <h1>Big Wet Stream</h1>
       </header>
 
       <div className="layout">
@@ -54,6 +56,7 @@ function App() {
           {currentTrack && <div>
             <p>Current track: {currentTrack.title}</p>
           </div>}
+          <AudioPlayer currentTrack={currentTrack}/>
         </main>
       </div>
     </div>
