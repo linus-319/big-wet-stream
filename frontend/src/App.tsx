@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react"
 import "./index.css"
-
 import type { Album, Artist, Track, LibraryResponse } from "./types/music"
-
 import Sidebar from "./Sidebar.tsx"
-
 import AudioPlayer from "./AudioPlayer.tsx"
+import NowPlaying from "./NowPlaying.tsx"
+import TrackInfo from "./TrackInfo.tsx"
 
 const API_BASE = 'http://localhost:8787'
 
@@ -24,8 +23,6 @@ function App() {
         )
 
         const data: LibraryResponse = await res.json()
-
-        // console.log(data)
 
         setAlbums(data.albums)
         setArtists(data.artists)
@@ -53,11 +50,26 @@ function App() {
         />
 
         <main className="main-content">
-          {currentTrack && <div>
-            <p>Current track: {currentTrack.title}</p>
-          </div>}
-          <AudioPlayer currentTrack={currentTrack}/>
+          <div className="now-playing">
+            {currentTrack ? (
+              <>
+                <NowPlaying albums={albums} currentTrack={currentTrack} API_BASE={API_BASE} />
+
+                <TrackInfo 
+                  artists={artists}
+                  albums={albums}
+                  currentTrack={currentTrack}
+                />
+              </>
+            ) : (
+              <p>Select a track</p>
+            )}
+          </div>
         </main>
+      </div>
+      
+      <div className="player-container">
+        <AudioPlayer currentTrack={currentTrack}/>
       </div>
     </div>
   )
