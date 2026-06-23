@@ -1,4 +1,5 @@
-import type { Track, Album } from './types/music.ts'
+import type { Album, Track } from './types/music.ts'
+// import type { QueueEntry } from './types/queue.ts'
 
 type Props = {
     albums: Album[]

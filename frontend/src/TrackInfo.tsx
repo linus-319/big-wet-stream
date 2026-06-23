@@ -1,4 +1,5 @@
 import type { Artist, Track, Album } from './types/music.ts'
+// import type { QueueEntry } from './types/queue.ts'
 
 type Props = {
     artists: Artist[]
@@ -12,9 +13,9 @@ export default function TrackInfo({ artists, albums, currentTrack }: Props) {
 
     return (
         <div className="track-info">
-            <h2>Song: {currentTrack.title}</h2>
-            <p>Album: {album}</p>
-            <p>Artist: {artist}</p>
+            <h2>{currentTrack.title}</h2>
+            <p>{album}</p>
+            <p>{artist}</p>
         </div>
     )
 }
