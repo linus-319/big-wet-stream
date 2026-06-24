@@ -36,6 +36,10 @@ body {
   overflow-y: auto;
 }
 
+.sidebar-buttons {
+  margin: 0 1rem 0 0;
+}
+
 .sidebar-buttons button {
   background-color: transparent;
   border: none;
@@ -133,8 +137,8 @@ body {
 
 .queue-view {
   position: absolute;
-  top: 2rem;
-  left: 2rem;
+  top: 1rem;
+  left: 1rem;
 
   padding: 1rem;
   background: rgba(0, 0, 0, 0.7);

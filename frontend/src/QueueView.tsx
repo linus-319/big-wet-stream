@@ -26,7 +26,7 @@ export default function QueueView({ queue, onClearQueue, onRemoveTrack, onReorde
     return (
         <div className="queue-view">
             <div className="queue-header">
-                <h1>Queue</h1>
+                <h2>Queue</h2>
                 <button className="queue-trash" title="Clear queue" onClick={onClearQueue}><Trash2 size={16} /></button>
             </div>
             

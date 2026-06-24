@@ -14,8 +14,8 @@ export default function TrackInfo({ artists, albums, currentTrack }: Props) {
     return (
         <div className="track-info">
             <h2>{currentTrack.title}</h2>
-            <p>{album}</p>
-            <p>{artist}</p>
+            <div>{album}</div>
+            <div>{artist}</div>
         </div>
     )
 }

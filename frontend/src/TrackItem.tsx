@@ -27,7 +27,7 @@ export default function TrackItem({ track, onSelectTrack, onAddTrackToQueue }: P
                     {track.track_number}. {track.title}
                 </button>
                 <div className='sidebar-buttons'>
-                    <button title="Add track to queue" onClick={handleAddToQueue}>
+                    <button className='add-track-button' title="Add track to queue" onClick={handleAddToQueue}>
                         <Plus size={16} />
                     </button>
                 </div>
