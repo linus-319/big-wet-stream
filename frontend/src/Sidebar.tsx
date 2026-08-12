@@ -1,5 +1,6 @@
 import type { Artist, Album, Track } from "./types/music.ts"
 import ArtistItem from "./ArtistItem.tsx"
+import { X } from "lucide-react"
 
 type SidebarProps = {
     artists: Artist[],
@@ -11,11 +12,20 @@ type SidebarProps = {
     onAddAlbumToQueue: (album: Album) => void,
     onShuffleAlbum: (album: Album) => void,
     onShuffleArtist: (artist: Artist) => void,
+    showLibrary: boolean,
+    onClose: () => void,
 }
 
-export default function Sidebar({ artists, albums, tracks, onSelectTrack, onAddTrackToQueue, onAddArtistToQueue, onAddAlbumToQueue, onShuffleAlbum, onShuffleArtist } : SidebarProps) {
+export default function Sidebar({ artists, albums, tracks, onSelectTrack, onAddTrackToQueue, onAddArtistToQueue, onAddAlbumToQueue, onShuffleAlbum, onShuffleArtist, showLibrary, onClose } : SidebarProps) {
     return (
-        <div className="sidebar">
+        <div className={`sidebar ${showLibrary ? "sidebar-open" : ""}`}>
+            <button 
+                className="mobile-library-close" 
+                title="Close library" 
+                onClick={onClose}
+            > 
+                <X size={24} /> 
+            </button>
             {artists.map(artist => (
                 <ArtistItem
                     key={artist.id} 
@@ -28,6 +38,7 @@ export default function Sidebar({ artists, albums, tracks, onSelectTrack, onAddT
                     onAddAlbumToQueue={onAddAlbumToQueue}
                     onShuffleAlbum={onShuffleAlbum}
                     onShuffleArtist={onShuffleArtist}
+
                 />
             ))}
         </div>

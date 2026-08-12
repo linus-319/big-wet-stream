@@ -100,6 +100,13 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
                 <button title="Next" onClick={onNext}>
                     <SkipForward size={20}/>
                 </button>
+
+                <button 
+                    title="Show/hide queue"
+                    onClick={() => showQueue ? setShowQueue(false) : setShowQueue(true)}
+                >
+                    <Menu size={20} />
+                </button>
             </div>
 
             <div className='seek-section'>
@@ -130,13 +137,6 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
                     onChange={(e) => handleVolumeChange(Number(e.target.value))}
                 />
             </div>
-
-            <button 
-                title="Show/hide queue"
-                onClick={() => showQueue ? setShowQueue(false) : setShowQueue(true)}
-            >
-                <Menu size={20} />
-            </button>
 
             <audio 
                 ref={audioRef}

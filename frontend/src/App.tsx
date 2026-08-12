@@ -7,6 +7,7 @@ import AudioPlayer from "./AudioPlayer.tsx"
 import NowPlaying from "./NowPlaying.tsx"
 import TrackInfo from "./TrackInfo.tsx"
 import QueueView from "./QueueView.tsx"
+import { Menu } from 'lucide-react'
 
 const API_BASE = 'http://localhost:8787'
 
@@ -18,6 +19,7 @@ function App() {
   const [currentQueueId, setCurrentQueueId] = useState<string | null>(null)
   const [volume, setVolume] = useState(1)
   const [showQueue, setShowQueue] = useState(false)
+  const [showLibrary, setShowLibrary] = useState(false)
 
   const currentTrack = queue.find(item => item.queueId === currentQueueId)?.track ?? null
 
@@ -230,6 +232,13 @@ function App() {
   return (
     <div className="app">
       <header className="header">
+        <button
+          className="mobile-library-button"
+          title="Open library"
+          onClick={() => setShowLibrary(true)}
+        >
+          <Menu size={24} />
+        </button>
         <h1>Big Wet Stream</h1>
       </header>
 
@@ -244,6 +253,8 @@ function App() {
           onAddAlbumToQueue={addAlbumToQueue}
           onShuffleAlbum={shuffleAlbum}
           onShuffleArtist={shuffleArtist}
+          showLibrary={showLibrary}
+          onClose={() => setShowLibrary(false)}
         />
 
         <main className="main-content">
