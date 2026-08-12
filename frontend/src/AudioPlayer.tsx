@@ -88,29 +88,56 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
 
     return (
         <div className="audio-player">
-            <div className='transport-controls'>
-                <button title="Previous" onClick={onPrev}>
-                    <SkipBack size={20}/>
-                </button>
 
-                <button className="play-button" title={isPlaying ? "Pause" : "Play"} onClick={handlePlayPause}>
-                    {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-                </button>
+            <div className="player-controls">
 
-                <button title="Next" onClick={onNext}>
-                    <SkipForward size={20}/>
-                </button>
+                <div className="volume-control">
+                    <button title="Toggle mute" onClick={handleMuteToggle}>
+                        {volume > 0 ? <Volume2 size={20}/> : <VolumeX size={20}/>}
+                    </button>
 
-                <button 
+                    <input
+                        title="Change volume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value={volume}
+                        onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                    />
+                </div>
+
+                <div className="transport-controls">
+                    <button title="Previous" onClick={onPrev}>
+                        <SkipBack size={20}/>
+                    </button>
+
+                    <button
+                        className="play-button"
+                        title={isPlaying ? "Pause" : "Play"}
+                        onClick={handlePlayPause}
+                    >
+                        {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                    </button>
+
+                    <button title="Next" onClick={onNext}>
+                        <SkipForward size={20}/>
+                    </button>
+                </div>
+
+                <button
+                    className="queue-button"
                     title="Show/hide queue"
-                    onClick={() => showQueue ? setShowQueue(false) : setShowQueue(true)}
+                    onClick={() => setShowQueue(!showQueue)}
                 >
                     <Menu size={20} />
                 </button>
+
             </div>
 
-            <div className='seek-section'>
+            <div className="seek-section">
                 <div>{convertSeconds(currentTime)}</div>
+
                 <input
                     title="Seek"
                     type="range"
@@ -119,26 +146,11 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
                     value={currentTime}
                     onChange={handleSeek}
                 />
+
                 <div>{convertSeconds(duration)}</div>
             </div>
 
-            <div className="volume-control">
-                <button title="Toggle mute" onClick={handleMuteToggle}>
-                    {volume > 0 ? <Volume2 size={20}/> : <VolumeX size={20}/>}
-                </button>
-
-                <input
-                    title="Change volume"
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value={volume}
-                    onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                />
-            </div>
-
-            <audio 
+            <audio
                 ref={audioRef}
                 src={
                     `http://localhost:8787/api/media/` +
@@ -147,9 +159,14 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onEnded={onNext}
-                onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
-                onLoadedMetadata={() => setDuration(audioRef.current?.duration ?? 0)}
+                onTimeUpdate={() =>
+                    setCurrentTime(audioRef.current?.currentTime ?? 0)
+                }
+                onLoadedMetadata={() =>
+                    setDuration(audioRef.current?.duration ?? 0)
+                }
             />
+
         </div>
         
     )

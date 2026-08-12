@@ -307,6 +307,11 @@ Audio Player
     transform: scale(0.95);
 }
 
+.player-controls {
+    display: flex;
+    align-items: center;
+}
+
 .play-button {
     width: 44px;
     height: 44px;
@@ -353,6 +358,12 @@ Audio Player
 
 .volume-control input {
     width: 100px;
+}
+
+.queue-button {
+    background: transparent;
+    border: none;
+    color: #aaa;
 }
 
 /* =========================================================
@@ -445,7 +456,6 @@ Responsive / Mobile
 
         transform: translateX(-100%);
         transition: transform 0.2s ease;
-
     }
 
     .sidebar.sidebar-open {
@@ -453,16 +463,25 @@ Responsive / Mobile
     }
 
     .audio-player {
-        position: relative;
         flex-direction: column;
         gap: 0.5rem;
         width: 100%;
     }
 
-    .transport-controls {
+    .player-controls {
         position: relative;
         width: 100%;
+        height: 54px;
+
+        display: flex;
+        align-items: center;
         justify-content: center;
+    }
+
+    .transport-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
     }
 
     .seek-section {
@@ -473,16 +492,13 @@ Responsive / Mobile
     .volume-control {
         position: absolute;
         left: 0;
-        top: 0;
-
-        width: auto;
     }
 
     .volume-control input {
         display: none;
     }
 
-    .transport-controls > button:last-child {
+    .queue-button {
         position: absolute;
         right: 0;
     }
