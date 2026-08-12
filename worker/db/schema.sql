@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS track_plays (
+    track_id TEXT PRIMARY KEY,
+    play_count INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);

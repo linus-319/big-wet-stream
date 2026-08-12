@@ -143,6 +143,72 @@ export default {
             })
         }
 
+        if (url.pathname === "/api/play-counts") {
+            const result = await env.DB.prepare(`
+                SELECT track_id, play_count
+                FROM track_plays
+            `).all();
+
+            const map: Record<string, number> = {};
+
+            for (const row of result.results as any[]) {
+                map[row.track_id] = row.play_count;
+            }
+
+            return Response.json(map, {
+                headers: {
+                    "Cache-Control": "public, max-age=60",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            });
+        }
+
+        if (
+            request.method === "POST" &&
+            url.pathname.startsWith("/api/tracks/") &&
+            url.pathname.endsWith("/play")
+        ) {
+            const trackId = url.pathname
+                .replace("/api/tracks/", "")
+                .replace("/play", "")
+
+            await env.DB.prepare(`
+                INSERT INTO track_plays (track_id, play_count)
+                VALUES (?, 1)
+                ON CONFLICT(track_id)
+                DO UPDATE SET
+                play_count = play_count + 1,
+                updated_at = CURRENT_TIMESTAMP
+            `)
+                .bind(trackId)
+                .run()
+
+            return Response.json({ success: true })
+        }
+
+        if (
+            request.method === "GET" &&
+            url.pathname.startsWith("/api/tracks/") &&
+            url.pathname.endsWith("/stats")
+        ) {
+            const trackId = url.pathname
+                .replace("/api/tracks/", "")
+                .replace("/stats", "")
+
+            const result = await env.DB.prepare(`
+                SELECT play_count
+                FROM track_plays
+                WHERE track_id = ?
+            `)
+                .bind(trackId)
+                .first()
+
+            return Response.json({
+                track_id: trackId,
+                play_count: result?.play_count ?? 0
+            })
+        }
+
         if (url.pathname === "/api/debug/r2-list") {
             const list = await env.MUSIC.list({
                 prefix: "library/"

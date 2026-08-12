@@ -35,7 +35,15 @@
 				"SIGNED_URL_TTL": 300,
 			},
 		}
-	}
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "music-dev",
+			"database_id": "892381e7-68a2-4d7b-a53e-b62d93cffc80",
+			"remote": true
+		}
+	]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
