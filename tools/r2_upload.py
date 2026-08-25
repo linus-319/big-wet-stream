@@ -109,7 +109,7 @@ def main():
     print("Cloudflare R2 File Uploader")
     print("=" * 60)
     
-    upload_directory(LOCAL_DIRECTORY, R2_BUCKET_NAME, '/library')  
+    upload_directory(LOCAL_DIRECTORY, R2_BUCKET_NAME, 'library')  
 
 
 if __name__ == "__main__":
