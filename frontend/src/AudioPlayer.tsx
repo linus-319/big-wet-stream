@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import type { Track } from './types/music.ts'
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Menu } from "lucide-react"
+import { API_BASE } from './App.tsx'
 
 type Props = {
     currentTrack: Track | null
@@ -153,7 +154,7 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
             <audio
                 ref={audioRef}
                 src={
-                    `http://localhost:8787/api/media/` +
+                    API_BASE + `/api/media/` +
                     currentTrack.audio_key.split('/').map(encodeURIComponent).join('/')
                 }
                 onPlay={() => setIsPlaying(true)}
