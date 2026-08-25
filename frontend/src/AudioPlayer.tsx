@@ -167,7 +167,6 @@ export default function AudioPlayer({ currentTrack, onNext, onPrev, volume, setV
                     setDuration(audioRef.current?.duration ?? 0)
                 }
             />
-
         </div>
         
     )
