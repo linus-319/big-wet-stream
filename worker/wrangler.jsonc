@@ -14,12 +14,12 @@
 		{
 			"bucket_name": "music-dev",
 			"binding": "MUSIC",
-			"remote": true,
+			"remote": true
 		}
 	],
 	"vars": {
 		"LIBRARY_VERSION": "v1",
-		"SIGNED_URL_TTL": 300,
+		"SIGNED_URL_TTL": 300
 	},
 	"env": {
 		"production": {
@@ -27,15 +27,15 @@
 				{
 					"binding": "MUSIC",
 					"bucket_name": "music-prod",
-					"remote": true,
+					"remote": true
 				}
 			],
 			"vars": {
 				"LIBRARY_VERSION": "v1",
-				"SIGNED_URL_TTL": 300,
-			},
+				"SIGNED_URL_TTL": 300
+			}
 		}
-	},
+	}
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
