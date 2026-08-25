@@ -126,18 +126,6 @@ export default {
             })
         }
 
-        if (url.pathname === "/api/debug/r2-list") {
-            const list = await env.MUSIC.list({
-                prefix: "library/"
-            })
-
-            return new Response(JSON.stringify(list.objects, null, 2), {
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            })
-        }
-
         return new Response("Not Found", { status: 404 });
     }
 };
