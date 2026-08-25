@@ -28,19 +28,15 @@ async function getLatestMetadata(env: Env) {
 
 export default {
     async fetch(request: Request, env: Env): Promise<Response> {
-        // console.log("FETCH HIT");
 
         const url = new URL(request.url);
 
         if (url.pathname === "/api/library") {
-            // console.log("START /api/library");
 
             try {
                 const key = await getLatestMetadata(env);
-                // console.log("Fetching key:", key);
 
                 const obj = await env.MUSIC.get(key);
-                // console.log("After get");
 
                 if (!obj) {
                     console.log("Object NOT found");
@@ -53,13 +49,9 @@ export default {
                     );
                 }
 
-                // console.log("Object found");
-
                 const text = await obj.text();
-                // console.log("After text()");
 
                 const metadata = JSON.parse(text) as Metadata;
-                // console.log("After JSON.parse");
 
                 return new Response(JSON.stringify({
                     artists: metadata.artists,
@@ -87,21 +79,14 @@ export default {
         }
 
         if (url.pathname.startsWith("/api/media/")) {
-            // console.log("Range:", request.headers.get("Range"))
 
             const key = decodeURIComponent( 
                 url.pathname.replace("/api/media/", "")
             )
 
-            // console.log("MEDIA REQUEST KEY:", key)
-
             const obj = await env.MUSIC.get(key, {
                 range: request.headers
             })
-
-            // console.log("FOUND OBJECT:", !!obj)
-
-            // console.log("OBJECT SIZE:", obj?.size)
 
             if (!obj) {
                 return new Response("Not found", { status: 404 })
@@ -124,8 +109,6 @@ export default {
                 "public, max-age=31536000"
             )
 
-            // console.log("OBJ RANGE:", obj.range)
-
             if (obj.range && "offset" in obj.range && "length" in obj.range) {
                 const r = obj.range as { offset: number; length: number }
 
@@ -140,72 +123,6 @@ export default {
             return new Response(obj.body, {
                 status: obj.range ? 206 : 200,
                 headers
-            })
-        }
-
-        if (url.pathname === "/api/play-counts") {
-            const result = await env.DB.prepare(`
-                SELECT track_id, play_count
-                FROM track_plays
-            `).all();
-
-            const map: Record<string, number> = {};
-
-            for (const row of result.results as any[]) {
-                map[row.track_id] = row.play_count;
-            }
-
-            return Response.json(map, {
-                headers: {
-                    "Cache-Control": "public, max-age=60",
-                    "Access-Control-Allow-Origin": "*"
-                }
-            });
-        }
-
-        if (
-            request.method === "POST" &&
-            url.pathname.startsWith("/api/tracks/") &&
-            url.pathname.endsWith("/play")
-        ) {
-            const trackId = url.pathname
-                .replace("/api/tracks/", "")
-                .replace("/play", "")
-
-            await env.DB.prepare(`
-                INSERT INTO track_plays (track_id, play_count)
-                VALUES (?, 1)
-                ON CONFLICT(track_id)
-                DO UPDATE SET
-                play_count = play_count + 1,
-                updated_at = CURRENT_TIMESTAMP
-            `)
-                .bind(trackId)
-                .run()
-
-            return Response.json({ success: true })
-        }
-
-        if (
-            request.method === "GET" &&
-            url.pathname.startsWith("/api/tracks/") &&
-            url.pathname.endsWith("/stats")
-        ) {
-            const trackId = url.pathname
-                .replace("/api/tracks/", "")
-                .replace("/stats", "")
-
-            const result = await env.DB.prepare(`
-                SELECT play_count
-                FROM track_plays
-                WHERE track_id = ?
-            `)
-                .bind(trackId)
-                .first()
-
-            return Response.json({
-                track_id: trackId,
-                play_count: result?.play_count ?? 0
             })
         }
 
